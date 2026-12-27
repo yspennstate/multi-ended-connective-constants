@@ -1,0 +1,3 @@
+215267 partitions
+12680 prefixes including empty
+degree 3 through 80

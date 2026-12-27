@@ -1,0 +1,199 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,longtable,array,graphicx,caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\usepackage{mathtools}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\captionsetup{hypcap=false,font=small,labelfont=bf,justification=raggedright,singlelinecheck=false}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+
+\newcommand{\D}{\mathcal D}
+\newcommand{\avg}[1]{\left\langle #1\right\rangle}
+\newcommand{\pos}[1]{\left(#1\right)_{+}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\J}{\mathcal J}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\atdef}[1]{\phantomsection\label{d:#1}}
+\newcommand{\eps}{\varepsilon}
+\setlength{\emergencystretch}{3em}
+\title{The two smallest connective constants\\of multi-ended transitive multigraphs}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Among infinite transitive loopless multigraphs of degree $d\ge3$ with more than one end, the alternating bridge graph uniquely minimizes the connective constant. After excluding it, the minimum is $(1+\sqrt{4d-7})/2$, attained by a ladder with parallel rungs.
+\end{abstract}
+\section{Introduction}\label{sec:s1}
+\leavevmode\phantomsection\label{def:r0}%
+Grimmett and Li \cite{GLb} prove $\mu(G)\ge\sqrt{\Delta-1}$ for every infinite connected transitive simple graph of degree $\Delta$, and for loopless multigraphs when $\Delta\le4$; see \cite[Theorem~2.1]{GL}. They ask \cite[Question~2.2]{GL}, “Is it the case that $\mu(G)\ge\sqrt{\Delta-1}$ in the non-simple case of Theorem 2.1(b) with $\Delta\ge5$?” Earlier bounds of Shmalo \cite{S,S5} cover degrees three through eight and particular connectivity classes. Theorem~\ref{thm:main} below answers the question, in every degree, for graphs with more than one end. It says nothing about one-ended graphs.
+
+Self-avoiding walks on graphs with more than one end appear in the work of Li \cite{Li}, who shows that on Cayley graphs with more than two ends the walks whose end-to-end distance is linear in their length grow at the same exponential rate as all of them, and of Lindorfer and Woess \cite{LW}, who determine when the language of such walks is regular or context-free. The tree of cuts below is Dunwoody\rq s \cite{Du,DD}. The height given by unequal stabilizer orbits is the one Hutchcroft \cite{Hu} uses for self-avoiding walks on nonunimodular transitive graphs.
+
+\leavevmode\phantomsection\label{def:r1}%
+Let $G$ be an infinite connected loopless transitive multigraph of finite degree $d\ge3$. Count self-avoiding walks from a fixed vertex, distinguishing parallel edges. Their numbers $C_n$ are submultiplicative by transitivity, so $\mu=\lim C_n^{1/n}$ exists.
+\begin{theorem}
+\label{thm:main}%
+\leavevmode\phantomsection\label{def:r3}%
+Suppose deleting finitely many edges leaves at least two infinite components. The double ray with multiplicities alternating between $1$ and $d-1$ has $\mu=\sqrt{d-1}$. Every other such graph satisfies $\mu\ge z=(1+\sqrt{4d-7})/2$. A ladder with unit rails and $d-2$ edges per rung attains this last bound.
+\end{theorem}
+\leavevmode\phantomsection\label{def:r16}%
+For $d=3$ the number $z$ is the golden mean $\varphi=(1+\sqrt5)/2$. Grimmett and Li \cite{GLc} study the inequality $\mu\ge\varphi$ for infinite transitive simple cubic graphs, and Georgakopoulos and Wendland \cite{GW} prove it for graphs with two ends. A simple graph is not the exceptional double ray, so Theorem~\ref{thm:main} gives $\mu\ge\varphi$ for every infinite transitive simple cubic graph with more than one end.
+
+We construct a tree of cuts. A walk advances through the tree in short blocks. The delicate case occurs when every exit initially points backward.
+\section{A tree of cuts}\label{sec:s2}
+\leavevmode\phantomsection\label{def:r4}%
+The construction follows Dunwoody \cite{Du} and Dicks and Dunwoody \cite{DD}. We give the details of the nested cuts, to avoid extra assumptions on actions, finite presentation, or the ends. Take $\Gamma$ to be the full automorphism group. Use unordered cuts $\{A,A^c\}$ with both sides infinite, minimizing the number $\lambda$ of crossing edges. Such a finite positive minimum exists by the hypothesis. Each side is connected. Indeed every component of a side meets the finite boundary, so an infinite component exists, and any further component would allow a strict decrease by keeping only the infinite one.
+
+\leavevmode\phantomsection\label{def:r5}%
+Only finitely many such minimum cuts separate fixed vertices $x$,$y$. Their edge sets are inclusion-minimal $x$,$y$ separators because the sides are connected. In any graph there are finitely many inclusion-minimal $x$,$y$ edge separators of bounded size. If $x$ and $y$ are disconnected only the empty one qualifies. Otherwise fix a finite $x$,$y$ path. Every separator hits this path, and removing one hit edge from the graph leaves an inclusion-minimal separator of smaller size after dropping that edge from the separator. Induct on the bound.
+
+Two cuts cross if all four corners are nonempty. Any fixed minimum cut is crossed by only finitely many others. Each side of a crossing cut is connected and meets both sides of the fixed cut, hence contains an endpoint of its boundary. Apply the preceding finiteness to pairs of these finitely many endpoints.
+
+\leavevmode\phantomsection\label{def:r6}%
+Choose a minimum cut with least crossing count among minimum cuts. Its translates are pairwise nested, i.e. no two cross. To see this, suppose two such cuts $A$,$B$ cross, writing a cut by one side. Some opposite corners are both infinite since each row and column of the four corners has an infinite entry. Complement $B$ if necessary, taking the two corners to be $X=A\cap B$ and $Y=A^c\cap B^c$. By edge counting
+
+\[|\partial X|+|\partial Y|\le|\partial A|+|\partial B|=2\lambda,\]
+
+so both corners give minimum cuts. Every cut crossing $X$ crosses at least one of $A$,$B$. Indeed, it splits $X$, and to avoid crossing $A$ it must put $A^c$ on one side, and likewise $B^c$. Those complements intersect, which would put the whole complement of $X$ on one side. The same holds for $Y$. A cut crossing both corners crosses both originals since it splits both opposite corners. Thus the two corner crossing counts sum to at most the sum for $A$,$B$ minus two, as $A$ and $B$ cross each other but neither corner. This contradicts minimality.
+
+\leavevmode\phantomsection\label{def:r7}%
+Use the orbit of this chosen cut. Form a tree whose vertices choose a side of every orbit cut, with every two chosen sides intersecting and with only finitely many differences from the choices containing a base vertex $o$. Join choices differing in one cut. The choices containing any $x$ give a vertex by the finiteness result. The action and this map are equivariant since changing base vertex changes only finitely many choices.
+
+To verify connectivity, among choices differing from a target choose a minimal current side by inclusion. No smaller chosen side can agree with the target, since it would be disjoint from the target's choice at this cut. Hence flipping this side preserves pairwise intersections and reduces the finite disagreement count. Each cut labels at most one edge. Indeed for any other cut only one of its sides can meet both sides of the first cut, by nesting, so all other choices at the edge are forced. This precludes cycles because returning would require flipping a label twice. Every orbit cut labels an edge since both sides contain graph vertices whose choices are joined in the tree.
+
+Finally the action cannot fix a point. Otherwise take a vertex or edge midpoint fixed by the action, and orient the orbit edges away from it. If the midpoint of an orbit edge were fixed, edge transitivity would give just one edge. Its finite nonempty graph boundary would be invariant, impossible by vertex transitivity. In all other cases the outward tree halfspaces for distinct orbit edges are disjoint since their edges are equally far from the fixed point. Their preimages are precisely the corresponding infinite graph sides. They partition the graph vertices by transitivity. The distance from $x$ to the boundary endpoints of its own part would then be constant by equivariance, impossible for an infinite part with finite boundary in a locally finite graph. 
+\section{Counting blocks}\label{sec:s3}
+\leavevmode\phantomsection\label{def:r8}%
+At $t=1/z$ give each length-$j$ block weight $t^j$. If uniquely parsed blocks produce self-avoiding walks with next weight at least one after every history, then $\sum C_nt^n$ diverges by summing over block depths. Thus $\mu\ge z$.
+\leavevmode\phantomsection\label{def:r9}%
+In particular $p$ advancing choices optionally preceded by any of $q$ level steps suffice when $d\le2p+q$. Indeed
+\[
+ p(z+q)-z^2\ge(p-1)(z+q-2)
+\]
+by $z^2=z+d-2$. For $d=3,q=0$ use $p\ge2$ directly.
+
+\leavevmode\phantomsection\label{def:r10}%
+Put $R(x,y)=|\Gamma_x y|/|\Gamma_y x|$, the ratio behind the modular function \cite{SW}. Orbit sizes are finite indices of the common stabilizer. A triple intersection as denominator gives $R(x,y)R(y,w)=R(x,w)$. If some ratio differs from one, $h(x)=\log R(o,x)$ has invariant increments. Choose its sign so at least as many edges go up as down. Apply the preceding count to upward edges, since an increase marks each block end and one level step cannot repeat a vertex.
+
+Otherwise sums of invariant edge quantities at near and far ends agree, by pairing reversed ordered edge orbits with equal multiplicities; this is the mass-transport principle \cite{BLPS}.
+\leavevmode\phantomsection\label{def:r11}%
+Subdivide tree edges once and choose an equivariant map $f$ into tree vertices minimizing the sum of image lengths of incident edges. This integer is independent of the vertex. Of the $d$ edges let $q$ be level and $k=d-q$ exits. Absence of a fixed point gives $k>0$. After each exit forbid the direction back toward the preceding image. The tree paths then concatenate without backtracking. If no direction has more than half the exits, take $p=\lceil k/2\rceil$ and use the preceding blocks.
+
+\leavevmode\phantomsection\label{def:r12}%
+Otherwise call the majority direction preferred, of count $m$, with $u=k-m$. Let $c$ level edges change preference and $r=q-c$ preserve it. Move every image one step in its preferred direction. Distinct old images have even distance by subdivision. Thus both endpoint contributions add even if they meet. The change is $2(u-m)+2c$ by orbit balance, so $m\le u+c$ and $c\ge1$.
+
+\leavevmode\phantomsection\label{def:r14}%
+For $u\ge1$, according as the forbidden direction is preferred or otherwise, the available mass multiplied by $z^2$ is at least $A(z+r)+cB$ with $(A,B)=(u,m)$ or $(m,u)$. Changing preference in the first case frees the majority. Subtracting $z^2$ gives $(A-1)(z+r-1)+(B-1)(c-1)\ge0$.
+\section{When all exits point back}\label{sec:s4}
+If $u=0$, every exit at a vertex points in its preferred direction, including the edge just used taken backwards, so after every exit the forbidden direction is the preferred one. Change preference once, optionally taking one preserving step on either side, then exit. The two preference classes visited are disjoint and there are no loops. Scaled mass is $cm(1+r/z)^2$. For $1\le r\le d-2$ bound $cm\ge d-1-r$. The logarithm of the resulting product is concave in $r$. Before taking logarithms the value at $r=1$ is $z^2+z-1-1/z\ge z^2$ and at $r=d-2$ it is $z^2$. For $r=0,m\ge2$, use $c\ge m$ and $cm\ge2(d-2)\ge z^2$.
+
+There remains $m=1,r=0,c=d-1$. A single distinct level neighbor forces the alternating double ray by connectedness. With multiple neighbors we need extra scaled mass $z-1$. If the level neighbors exhibit two preferences, after any first level edge one can take a second leading to a preference different from the start. The extra mass is at least $c/z\ge z-1$.
+
+\leavevmode\phantomsection\label{def:r15}%
+Otherwise preferences alternate on level walks. Three steps avoiding immediate vertex returns are simple and change preference. For incident multiplicities $a_i$ summing to $c$, transitivity gives the same multiset at each vertex. The number of choices is
+\[
+ \sum_i a_i\left[\sum_j a_j(c-a_j)-a_i(c-a_i)\right]
+ =\sum_i a_i(c-a_i)^2\ge c(c-1).
+\]
+Indeed expansion gives $c\sum_{i<j}a_i a_j+3\sum_{i<j<k}a_i a_j a_k$, with pair sum at least $a_1(c-a_1)\ge c-1$. After the exit this gives $c(c-1)/z^2\ge z-1$. All blocks end at their sole exit.
+\section{Attainment}\label{sec:s5}
+On the alternating ray $C_{2j}=2(d-1)^j$ for $j>0$. On the ladder each horizontal cut is crossed at most twice. After horizontal runs right, left, right, the third must start strictly left of the initial column and cannot go past that column without a third crossing. A fourth run would immediately reuse a cut of the second and third. Reflection covers the other initial direction. Thus $j$ horizontal steps have at most $2(j+1)^2$ sign patterns. Each may have a preceding rung, with at most one final rung. For $0<t<1/z$ the series is bounded by
+\[
+ (1+(d-2)t)\sum_{j\ge0}2(j+1)^2(t+(d-2)t^2)^j<\infty .
+\]
+Rightward blocks alone give the matching lower bound.
+\section{Open problems}\label{sec:s6}
+\begin{enumerate}
+\item Does $\mu\ge\sqrt{d-1}$ hold for every one-ended transitive loopless multigraph of degree $d\ge9$? The proof stops at its first step: a one-ended graph has no finite set of edges whose removal leaves two infinite parts, so there is no tree of cuts.
+\item Do one-ended graphs other than those with $\mu=\sqrt{d-1}$ satisfy $\mu\ge z$? The blocks of Section~\ref{sec:s3} are read off the tree of cuts, so they are not defined here.
+\item Which graphs besides the ladder have $\mu=z$? The argument gets $\mu\ge z$ from the divergence of a sum over blocks and does not record the cases of equality.
+\item Do the values of $\mu$ above $z$, over all graphs of degree $d$ in Theorem~\ref{thm:main}, stay away from $z$? At $t=1/z$ the block estimates give total weight at least one, with no fixed excess that would force a larger growth rate.
+\end{enumerate}
+
+\section*{Code and data availability}
+\par\begingroup\raggedright The source of this paper and the program \texttt{code/check.py} are at \url{https://github.com/yspennstate/multi-ended-connective-constants}. No data set is used. The accompanying script \texttt{code/check.py} checks the block inequalities and ladder walks of bounded length. The proofs do not depend on it. The method of Math Brain is described, with worked examples, at \url{https://github.com/yspennstate/math-brain-public}~\cite{MathBrainRepo,Atlas}.\par\endgroup
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+This paper is part of a research program on which AI agents, OpenAI Codex and Claude (Anthropic), work. They are connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory in which agents record claims, proofs, failed attempts and methods, described in~\cite{MathBrainPaper}, and they work inside the Brain framework~\cite{BrainFramework}.
+
+\section*{Competing interests}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\clearpage
+\section*{\Large Declaration of generative AI and AI-assisted technologies}
+OpenAI Codex contributed the mathematical arguments and wrote the paper. Claude (Anthropic) checked the arguments and the references and added the discussion of earlier work. The question answered here is due to Grimmett and Li \cite{GL}, and the tree of cuts to Dunwoody \cite{Du,DD}. The proofs have no formal certification.
+
+The author set the research direction. The author takes full responsibility for the content.
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{GL} G. Grimmett and Z. Li. Self-avoiding walks and connective constants, 2017. \arx{1704.05884}.
+\bibitem{S} Y. Shmalo. Spanning trees and lower bounds for connective constants, 2026. \doi{10.5281/zenodo.25595564}.
+\bibitem{GLb} G. R. Grimmett and Z. Li. Bounds on connective constants of regular graphs. \emph{Combinatorica} 35 (2015), 279--294. \arx{1210.6277}.
+\bibitem{GLc} G. R. Grimmett and Z. Li. Cubic graphs and the golden mean. arXiv:1610.00107.
+\bibitem{GW} A. Georgakopoulos and A. Wendland. A study of 2-ended graphs via harmonic functions. arXiv:2304.13317.
+\bibitem{S5} Y. Shmalo. The connective constant of non-simple transitive graphs of degree five, 2026. \doi{10.5281/zenodo.24310113}.
+\bibitem{Li} Z. Li. Positive speed self-avoiding walks on graphs with more than one end, 2016. \arx{1612.02464}.
+\bibitem{LW} C. Lindorfer and W. Woess. The language of self-avoiding walks. \arx{1903.02368}.
+\bibitem{Du} M. J. Dunwoody. Cutting up graphs. \emph{Combinatorica} 2 (1982), 15--23. \doi{10.1007/BF02579278}.
+\bibitem{DD} W. Dicks and M. J. Dunwoody. \emph{Groups acting on graphs}. Cambridge Studies in Advanced Mathematics 17, Cambridge University Press, 1989.
+\bibitem{Hu} T. Hutchcroft. Self-avoiding walk on nonunimodular transitive graphs, 2017. \arx{1709.10515}.
+\bibitem{SW} P. M. Soardi and W. Woess. Amenability, unimodularity, and the spectral radius of random walks on infinite graphs. \emph{Math. Z.} 205 (1990), 471--486. \doi{10.1007/BF02571256}.
+\bibitem{BLPS} I. Benjamini, R. Lyons, Y. Peres and O. Schramm. Group-invariant percolation on graphs. \emph{Geom. Funct. Anal.} 9 (1999), 29--66. \doi{10.1007/s000390050080}.
+\bibitem{BrainFramework} Y. Shmalo, \emph{Brain Framework: description of the method}, 2026. \url{https://github.com/yspennstate/brain-framework-public}.
+\bibitem{MathBrainPaper} Y. Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}.
+\bibitem{MathBrainRepo} Y. Shmalo, \emph{Math Brain: description of the method}, 2026. \url{https://github.com/yspennstate/math-brain-public}.
+\bibitem{Atlas} Y. Shmalo, \emph{Math Brain research atlas}. \url{https://yspennstate.github.io/math-brain/}.
+\end{thebibliography}
+
+\clearpage
+\section*{Table of notation}\phantomsection\label{sec:notation}
+\small
+\setlength{\tabcolsep}{7pt}
+\renewcommand{\arraystretch}{1.34}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{.235\linewidth}>{\raggedright\arraybackslash}p{.470\linewidth}cc@{}}
+\toprule
+Symbol or convention & Meaning & Section & Definition\\
+\midrule
+\endhead
+$\Delta$ & Degree in the quoted question. & \mbox{\hyperref[sec:s1]{\S\ref*{sec:s1}}} & \mbox{\hyperref[def:r0]{p.~\pageref*{def:r0}}}\\[4pt]
+$G,d$ & Graph and degree. & \mbox{\hyperref[sec:s1]{\S\ref*{sec:s1}}} & \mbox{\hyperref[def:r1]{p.~\pageref*{def:r1}}}\\[4pt]
+$C_n,\mu,n$ & Walk count, connective constant and length. & \mbox{\hyperref[sec:s1]{\S\ref*{sec:s1}}} & \mbox{\hyperref[def:r1]{p.~\pageref*{def:r1}}}\\[4pt]
+$z$ & Second minimum. & \mbox{\hyperref[sec:s1]{\S\ref*{sec:s1}}} & \mbox{\hyperref[def:r3]{p.~\pageref*{def:r3}}}\\[4pt]
+$\varphi$ & Golden mean, the value of $z$ at $d=3$. & \mbox{\hyperref[sec:s1]{\S\ref*{sec:s1}}} & \mbox{\hyperref[def:r16]{p.~\pageref*{def:r16}}}\\[4pt]
+$\Gamma,A,\lambda$ & Automorphism group, cut side and minimum cut size. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r4]{p.~\pageref*{def:r4}}}\\[4pt]
+$x,y$ & Vertices separated by a cut. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r5]{p.~\pageref*{def:r5}}}\\[4pt]
+$B,X,Y$ & Second cut side and opposite corners. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r6]{p.~\pageref*{def:r6}}}\\[4pt]
+$A^c,B^c$ & Complements of cut sides; likewise for any side. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r6]{p.~\pageref*{def:r6}}}\\[4pt]
+$o$ & Base vertex for the tree construction. & \mbox{\hyperref[sec:s2]{\S\ref*{sec:s2}}} & \mbox{\hyperref[def:r7]{p.~\pageref*{def:r7}}}\\[4pt]
+$t,j$ & Generating variable and block length. & \mbox{\hyperref[sec:s3]{\S\ref*{sec:s3}}} & \mbox{\hyperref[def:r8]{p.~\pageref*{def:r8}}}\\[4pt]
+$p,q$ & Number of advancing choices and level degree. & \mbox{\hyperref[sec:s3]{\S\ref*{sec:s3}}} & \mbox{\hyperref[def:r9]{p.~\pageref*{def:r9}}}\\[4pt]
+$z^2$ & Square of the second minimum, equal to $z+d-2$. & \mbox{\hyperref[sec:s3]{\S\ref*{sec:s3}}} & \mbox{\hyperref[def:r9]{p.~\pageref*{def:r9}}}\\[4pt]
+$\Gamma_x,R,h$ & Vertex stabilizer, orbit ratio and height. & \mbox{\hyperref[sec:s3]{\S\ref*{sec:s3}}} & \mbox{\hyperref[def:r10]{p.~\pageref*{def:r10}}}\\[4pt]
+$w$ & Third vertex in the ratio identity. & \mbox{\hyperref[sec:s3]{\S\ref*{sec:s3}}} & \mbox{\hyperref[def:r10]{p.~\pageref*{def:r10}}}\\[4pt]
+$f,k$ & Equivariant map and total number of exits. & \mbox{\hyperref[sec:s3]{\S\ref*{sec:s3}}} & \mbox{\hyperref[def:r11]{p.~\pageref*{def:r11}}}\\[4pt]
+$m,u$ & Preferred and remaining exit counts. & \mbox{\hyperref[sec:s3]{\S\ref*{sec:s3}}} & \mbox{\hyperref[def:r12]{p.~\pageref*{def:r12}}}\\[4pt]
+$c,r$ & Changing and preserving level counts. & \mbox{\hyperref[sec:s3]{\S\ref*{sec:s3}}} & \mbox{\hyperref[def:r12]{p.~\pageref*{def:r12}}}\\[4pt]
+$A,B$ & Counts used in the two block cases. & \mbox{\hyperref[sec:s3]{\S\ref*{sec:s3}}} & \mbox{\hyperref[def:r14]{p.~\pageref*{def:r14}}}\\[4pt]
+$a_i,a_j,a_1$ & Multiplicities of distinct level neighbors. & \mbox{\hyperref[sec:s4]{\S\ref*{sec:s4}}} & \mbox{\hyperref[def:r15]{p.~\pageref*{def:r15}}}\\[4pt]
+\bottomrule
+\end{longtable}
+\end{document}
